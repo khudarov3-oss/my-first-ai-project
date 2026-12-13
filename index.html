@@ -1,20 +1,113 @@
-border: none;
-            padding: 14px 24px;
-            border-radius: 10px;
-            cursor: pointer;
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор стоимости заказа</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #eff6ff;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 450px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+        h1 { color: #2563eb; }
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
             font-size: 16px;
         }
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
         button:hover { background: #1d4ed8; }
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            border-radius: 10px;
+            background: #dbeafe;
+            text-align: center;
+        }
+        #total {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1d4ed8;
+        }
+        #message {
+            color: #dc2626;
+            margin-top: 12px;
+        }
     </style>
 </head>
 <body>
-    <div class="card">
-        <h1>Привет! 👋</h1>
-        <p>Это мой первый сайт, созданный с помощью нейросетей.</p>
-        <p>Я изучаю GitHub, HTML и искусственный интеллект.</p>
-        <button onclick="alert('Отличная работа! Сайт работает!')">
-            Нажми меня
-        </button>
+    <div class="container">
+        <h1>Калькулятор заказа</h1>
+        <p>Узнайте стоимость услуги за несколько секунд.</p>
+
+        <label for="price">Цена одной услуги (₽)</label>
+        <input type="number" id="price" min="0" step="0.01" placeholder="Например, 1000">
+
+        <label for="quantity">Количество услуг</label>
+        <input type="number" id="quantity" min="1" step="1" placeholder="Например, 3">
+
+        <button onclick="calculate()">Рассчитать стоимость</button>
+
+        <div class="result">
+            <p>Общая стоимость:</p>
+            <div id="total">0 ₽</div>
+            <div id="message" aria-live="polite"></div>
+        </div>
     </div>
+
+    <script>
+        function calculate() {
+            const price = Number(document.getElementById("price").value);
+            const quantity = Number(document.getElementById("quantity").value);
+            const totalElement = document.getElementById("total");
+            const messageElement = document.getElementById("message");
+
+            if (
+                document.getElementById("price").value === "" ||
+                document.getElementById("quantity").value === "" ||
+                !Number.isFinite(price) ||
+                !Number.isInteger(quantity) ||
+                price <= 0 ||
+                quantity <= 0
+            ) {
+                messageElement.textContent = "Введите цену больше нуля и целое количество.";
+                totalElement.textContent = "0 ₽";
+                return;
+            }
+
+            const total = price * quantity;
+            totalElement.textContent = total.toLocaleString("ru-RU") + " ₽";
+            messageElement.textContent = "Расчёт выполнен успешно!";
+        }
+    </script>
 </body>
 </html>
